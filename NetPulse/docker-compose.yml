@@ -1,0 +1,10 @@
+services:
+  netpulse:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      NETPULSE_AGENT_TOKEN: ${NETPULSE_AGENT_TOKEN}
+      DATABASE_URL: sqlite:///./netpulse.db
+    volumes: ["netpulse-data:/app"]
+volumes:
+  netpulse-data:
