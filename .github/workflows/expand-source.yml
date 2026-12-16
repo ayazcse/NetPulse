@@ -1,0 +1,26 @@
+name: Expand NetPulse source
+on:
+  push:
+    branches: [main]
+    paths:
+      - "NetPulse_Project.tar.xz.b64"
+      - ".github/workflows/expand-source.yml"
+permissions:
+  contents: write
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand source archive
+        run: |
+          base64 -d NetPulse_Project.tar.xz.b64 > NetPulse_Project.tar.xz
+          tar -xJf NetPulse_Project.tar.xz
+          rm NetPulse_Project.tar.xz.b64
+      - name: Commit application source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add NetPulse NetPulse_Project.tar.xz
+          git commit -m "Add complete NetPulse application source"
+          git push

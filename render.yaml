@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: netpulse-monitor
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: tar -xJf NetPulse_Project.tar.xz && cd NetPulse && pip install -r requirements.txt
+    startCommand: cd NetPulse && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: NETPULSE_AGENT_TOKEN
+        generateValue: true
