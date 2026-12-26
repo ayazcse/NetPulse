@@ -5,7 +5,7 @@ services:
     plan: free
     region: singapore
     rootDir: NetPulse
-    buildCommand: pip install -r requirements.txt && python -m compileall -q app agent && pytest -q
+    buildCommand: pip install -r requirements.txt && python -m compileall -q app agent && python -m pytest -q
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /healthz
     envVars:
