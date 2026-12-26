@@ -16,10 +16,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: netpulse-ci-\${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -39,5 +35,5 @@ jobs:
         run: python -m compileall -q app agent
         working-directory: NetPulse
       - name: Run automated tests
-        run: pytest -q
+        run: python -m pytest -q
         working-directory: NetPulse
