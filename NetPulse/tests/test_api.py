@@ -134,7 +134,5 @@ def test_alert_resolution_returns_404_for_missing_alert():
     assert response.status_code == 404
 
 
-def test_production_api_docs_are_not_exposed_in_deployment_config():
-    # The test app is intentionally in testing mode; the production setting is
-    # covered by the deployment configuration and documented security review.
+def test_development_api_documentation_is_available():
     assert app.docs_url == "/docs"
