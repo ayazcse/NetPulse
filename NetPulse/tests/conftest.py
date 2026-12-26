@@ -1,6 +1,13 @@
 import os
+import sys
 import tempfile
+from pathlib import Path
 from uuid import uuid4
+
+# Ensure the application package is importable for both pytest and Render builds.
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+if str(PROJECT_DIR) not in sys.path:
+    sys.path.insert(0, str(PROJECT_DIR))
 
 # Isolate tests from Render's production environment and any developer database.
 test_db = os.path.join(tempfile.gettempdir(), f"netpulse-test-{uuid4().hex}.db")
